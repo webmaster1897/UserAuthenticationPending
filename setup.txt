@@ -1,0 +1,175 @@
+composer create laravel/laravel simplelogin  
+or composer install
+
+php artisan make:migration add_role_to_users_table --table=users
+ php artisan make:middleware CheckRole  
+  php artisan make:controller Auth\AuthController 
+
+ php artisan make:model UserNames      
+
+
+ php artisan storage:link      
+ php artisan optimize:clear  
+  composer dump-autoload   
+  php artisan migrate      
+
+
+
+
+Run:
+
+php artisan tinker
+
+Then create the admin and normal user.
+
+Create Admin user
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+User::create([
+    'name' => 'Admin Test',
+    'email' => 'test@admin.com',
+    'password' => Hash::make('password123'),
+    'role' => 'admin'
+]);
+Create Normal user
+User::create([
+    'name' => 'User Test',
+    'email' => 'test@user.com',
+    'password' => Hash::make('password123'),
+    'role' => 'user'
+]);
+
+
+
+S C:\Users\taiba\MaazIntern\simplelogin> php artisan serve
+
+   INFO  Server running on [http://127.0.0.1:8000].  
+
+  Press Ctrl+C to stop the server
+
+  2026-08-05 10:56:10 / .................................................................................... ~ 500.04ms
+  2026-08-05 10:56:11 /user/create ............................................................................... ~ 1s
+  2026-08-05 10:56:11 /images/default.png .................................................................... ~ 0.46ms
+  2026-08-05 10:56:11 /users ............................................................................... ~ 506.20ms
+  2026-08-05 10:56:12 /favicon.ico ........................................................................... ~ 0.23ms
+  2026-08-05 10:56:15 / .................................................................................... ~ 515.93ms
+  2026-08-05 10:56:16 /user/create ......................................................................... ~ 511.69ms
+  2026-08-05 10:56:16 /images/default.png .................................................................... ~ 0.25ms
+  2026-08-05 10:56:16 /users ............................................................................... ~ 512.15ms
+  2026-08-05 10:56:17 /favicon.ico ........................................................................... ~ 0.22ms
+  2026-08-05 10:56:22 /login ............................................................................... ~ 504.13ms
+  2026-08-05 10:56:22 /dashboard ........................................................................... ~ 603.58ms
+  2026-08-05 10:56:23 /favicon.ico ........................................................................... ~ 0.23ms
+  2026-08-05 10:56:27 /logout .............................................................................. ~ 511.21ms
+  2026-08-05 10:56:27 /login ............................................................................... ~ 501.84ms
+  2026-08-05 10:56:28 /favicon.ico ........................................................................... ~ 0.22ms
+  2026-08-05 10:56:34 /user/create ......................................................................... ~ 501.04ms
+  2026-08-05 10:56:34 /login ................................................................................. ~ 0.40ms
+  2026-08-05 10:56:35 /favicon.ico ........................................................................... ~ 0.20ms
+  2026-08-05 10:56:51 /login ..................................................................................... ~ 1s
+  2026-08-05 10:56:52 /login ............................................................................... ~ 512.51ms
+  2026-08-05 10:56:53 /favicon.ico ........................................................................... ~ 0.26ms
+  2026-08-05 10:57:12 /login ..................................................................................... ~ 1s
+  2026-08-05 10:57:13 /user/create ............................................................................... ~ 1s
+  2026-08-05 10:57:14 /favicon.ico ........................................................................... ~ 0.44ms
+  2026-08-05 10:57:19 / .................................................................................... ~ 515.92ms
+  2026-08-05 10:57:20 /favicon.ico ........................................................................... ~ 0.25ms
+PS C:\Users\taiba\MaazIntern\simplelogin> git init
+Initialized empty Git repository in C:/Users/taiba/MaazIntern/simplelogin/.git/
+PS C:\Users\taiba\MaazIntern\simplelogin> git remote add origin https://github.com/webmaster1897/UserAuthenticationPending.git
+PS C:\Users\taiba\MaazIntern\simplelogin> git branch -M main
+PS C:\Users\taiba\MaazIntern\simplelogin> git push -u origin main
+error: src refspec main does not match any
+error: failed to push some refs to 'https://github.com/webmaster1897/UserAuthenticationPending.git'
+PS C:\Users\taiba\MaazIntern\simplelogin> git add .
+warning: in the working copy of 'database/migrations/0001_01_01_000003_create_table.php', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'resources/views/User/userpage.blade.php', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'resources/views/auth/login.blade.php', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'resources/views/auth/register.blade.php', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'resources/views/dashboard.blade.php', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'resources/views/layouts/app.blade.php', CRLF will be replaced by LF the next time Git touches it
+PS C:\Users\taiba\MaazIntern\simplelogin> git commit -m "Initial commit"
+[main (root-commit) 20ebd6f] Initial commit
+ 68 files changed, 11916 insertions(+)
+ create mode 100644 .editorconfig
+ create mode 100644 .env.example
+ create mode 100644 .gitattributes
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 app/Http/Controllers/Auth/AuthController.php
+ create mode 100644 app/Http/Controllers/Controller.php
+ create mode 100644 app/Http/Controllers/ProfileController.php
+ create mode 100644 app/Http/Middleware/CheckRole.php
+ create mode 100644 app/Models/User.php
+ create mode 100644 app/Models/UserName.php
+ create mode 100644 app/Providers/AppServiceProvider.php
+ create mode 100644 artisan
+ create mode 100644 bootstrap/app.php
+ create mode 100644 bootstrap/cache/.gitignore
+ create mode 100644 bootstrap/providers.php
+ create mode 100644 composer.json
+ create mode 100644 composer.lock
+ create mode 100644 config/app.php
+ create mode 100644 config/auth.php
+ create mode 100644 config/cache.php
+ create mode 100644 config/database.php
+ create mode 100644 config/filesystems.php
+ create mode 100644 config/logging.php
+ create mode 100644 config/mail.php
+ create mode 100644 config/queue.php
+ create mode 100644 config/services.php
+ create mode 100644 config/session.php
+ create mode 100644 database/.gitignore
+ create mode 100644 database/factories/UserFactory.php
+ create mode 100644 database/migrations/0001_01_01_000000_create_users_table.php
+ create mode 100644 database/migrations/0001_01_01_000001_create_cache_table.php
+ create mode 100644 database/migrations/0001_01_01_000002_create_jobs_table.php
+ create mode 100644 database/migrations/0001_01_01_000003_create_table.php
+ create mode 100644 database/migrations/2026_08_05_043128_add_role_to_users_table.php
+ create mode 100644 database/seeders/DatabaseSeeder.php
+ create mode 100644 package.json
+ create mode 100644 phpunit.xml
+ create mode 100644 public/.htaccess
+ create mode 100644 public/favicon.ico
+ create mode 100644 public/images/default.png
+ create mode 100644 public/index.php
+ create mode 100644 public/robots.txt
+ create mode 100644 resources/css/app.css
+ create mode 100644 resources/js/app.js
+ create mode 100644 resources/js/bootstrap.js
+ create mode 100644 resources/views/User/userpage.blade.php
+ create mode 100644 resources/views/auth/login.blade.php
+ create mode 100644 resources/views/auth/register.blade.php
+ create mode 100644 resources/views/dashboard.blade.php
+ create mode 100644 resources/views/layouts/app.blade.php
+ create mode 100644 resources/views/welcome.blade.php
+ create mode 100644 routes/console.php
+ create mode 100644 routes/web.php
+ create mode 100644 storage/app/.gitignore
+ create mode 100644 storage/app/private/.gitignore
+ create mode 100644 storage/app/public/.gitignore
+ create mode 100644 storage/framework/.gitignore
+ create mode 100644 storage/framework/cache/.gitignore
+ create mode 100644 storage/framework/cache/data/.gitignore
+ create mode 100644 storage/framework/sessions/.gitignore
+ create mode 100644 storage/framework/testing/.gitignore
+ create mode 100644 storage/framework/views/.gitignore
+ create mode 100644 storage/logs/.gitignore
+ create mode 100644 tests/Feature/ExampleTest.php
+ create mode 100644 tests/TestCase.php
+ create mode 100644 tests/Unit/ExampleTest.php
+ create mode 100644 vite.config.js
+PS C:\Users\taiba\MaazIntern\simplelogin> git branch -M main
+PS C:\Users\taiba\MaazIntern\simplelogin> git push -u origin main
+Enumerating objects: 94, done.
+Counting objects: 100% (94/94), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (76/76), done.
+Writing objects: 100% (94/94), 82.15 KiB | 1.32 MiB/s, done.
+Total 94 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (5/5), done.
+To https://github.com/webmaster1897/UserAuthenticationPending.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+PS C:\Users\taiba\MaazIntern\simplelogin> 
